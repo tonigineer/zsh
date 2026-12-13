@@ -158,7 +158,11 @@ function y() {
     cwd="$(< "$tmp")"
     rm -f -- "$tmp"
 
-    [[ -n "$cwd" && "$cwd" != "$PWD" ]] && builtin cd -- "$cwd"
+    # An if rather than &&: a failed test as the last command would be y's
+    # status, and turn the prompt red when Yazi quits where it started.
+    if [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
+        builtin cd -- "$cwd"
+    fi
 }
 
 # compdef prints an error at every start for a command without a completion,

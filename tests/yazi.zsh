@@ -30,5 +30,11 @@ check "y removes its temporary file" \
     '' in_shell_with_stub 'y; print -r -- $TMPDIR/yazi-cwd.*(N)'
 check "y leaves the file a global tmp names alone" \
     kept in_shell_with_stub 'tmp=$QUIT_IN/precious; print keep >| $tmp; y; [[ -e $tmp ]] && print kept || print deleted'
+check "y succeeds when yazi quits in the folder it started in" \
+    0 in_shell_with_stub 'QUIT_IN=$PWD; y; print -r -- $?'
+check "y succeeds when yazi names no folder" \
+    0 in_shell_with_stub 'QUIT_IN=; y; print -r -- $?'
+check "y fails when the folder yazi quit in is gone" \
+    1 in_shell_with_stub 'QUIT_IN=$QUIT_IN/gone; y 2>/dev/null; print -r -- $?'
 
 (( failures == 0 ))
