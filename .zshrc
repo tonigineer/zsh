@@ -104,7 +104,7 @@ function update_plugins() {
 
 load_plugin zsh-users/zsh-autosuggestions . &&
     {
-        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=7"
+        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
         ZSH_AUTOSUGGEST_STRATEGY=(history completion)
         # A binding without -M lands in the main keymap, which is emacs unless
         # $EDITOR or $VISUAL names vi, until zsh-vi-mode makes viins the main
