@@ -1,6 +1,6 @@
 ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 
-# ———— SOURCING ————————————————————————————————————————————————————————————————
+# ── Sourcing ──────────────────────────────────────────────────────────────────
 
 [[ -f ~/.cargo/env ]] && source ~/.cargo/env
 [[ -f ~/.bash_aliases ]] && source ~/.bash_aliases
@@ -8,7 +8,7 @@ ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 [[ -d "$HOME/.local/bin" ]] && PATH="$HOME/.local/bin:$PATH"
 [[ -d "$HOME/.cargo/bin" ]] && PATH="$HOME/.cargo/bin:$PATH"
 
-# ———— UTILITIES ———————————————————————————————————————————————————————————————
+# ── Utilities ─────────────────────────────────────────────────────────────────
 
 function load_plugin() {
     local repo="$1" autoload="$2"
@@ -41,16 +41,16 @@ function load_plugin() {
     fi
 }
 
-# ———— PLUGINS —————————————————————————————————————————————————————————————————
+# ── Plugins ───────────────────────────────────────────────────────────────────
 
 load_plugin zsh-users/zsh-autosuggestions .
 {
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#444b6a"
     ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-    # A binding without -M lands in emacs, the main keymap until zsh-vi-mode
-    # switches to viins at the first prompt. zsh-vi-mode carries such bindings
-    # over to viins only since 3eef8da (2026-12-10), and the clone here may
-    # predate it.
+    # A binding without -M lands in the main keymap, which is emacs unless
+    # $EDITOR or $VISUAL names vi, until zsh-vi-mode makes viins the main
+    # keymap at the first prompt. zsh-vi-mode copies such bindings into viins
+    # only since 3eef8da (2026-12-10), and the clone here may predate it.
     bindkey -M viins '^ ' autosuggest-accept
 }
 
@@ -71,7 +71,7 @@ load_plugin zsh-users/zsh-syntax-highlighting .
     ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 }
 
-# ———— YAZI FILE MANAGER INTEGRATION ———————————————————————————————————————————
+# ── Yazi file manager integration ─────────────────────────────────────────────
 
 function y() {
     local tmp cwd
@@ -84,7 +84,7 @@ function y() {
     [[ -n "$cwd" && "$cwd" != "$PWD" ]] && builtin cd -- "$cwd"
 }
 
-# ———— HISTORY —————————————————————————————————————————————————————————————————
+# ── History ───────────────────────────────────────────────────────────────────
 
 HISTFILE="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/history"
 [[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
@@ -98,6 +98,6 @@ setopt EXTENDED_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 
-# ———— PROMPT ——————————————————————————————————————————————————————————————————
+# ── Prompt ────────────────────────────────────────────────────────────────────
 
 source "$ZDOTDIR/prompt.zsh"
