@@ -1,41 +1,20 @@
-# ZSH Configuration
+# Zsh configuration
 
-A lightweight, plugin-based Zsh setup without [oh-my-zsh](https://ohmyz.sh/).
-Plugins bootstrap automatically on first launch.
-Part of my [dotfiles](https://github.com/tonigineer/dotfiles).
+A plugin-based Zsh setup without [oh-my-zsh](https://ohmyz.sh/), part of my [dotfiles](https://github.com/tonigineer/dotfiles).
 
-## Features
+- **Vi mode** — `jk` leaves insert mode, via [zsh-vi-mode](https://github.com/jeffreytse/zsh-vi-mode)
+- **Suggestions** — `Ctrl+Space` accepts, via [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), with [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
+- **Completion** — `Tab` opens a menu, matching ignores case
+- **fzf** — `Ctrl+R` history, `Ctrl+T` files, `Alt+C` folders, when fzf is installed
+- **Prompt** — two lines in the terminal's colors, with git status via [gitstatus](https://github.com/romkatv/gitstatus)
+- **Yazi** — `y` changes to the folder Yazi quit in
+- **Updates** — `update_plugins` brings every plugin to its newest commit
 
-- **Auto-suggestions** — Inline suggestions from history and completions
-- **Syntax highlighting** — Real-time command validation
-- **Vi mode** — `jk` to escape insert mode
-- **Git status** — Branch and dirty-state in prompt via [gitstatus](https://github.com/romkatv/gitstatus)
-- **Yazi integration** — `y` wrapper changes directory on quit
-
-## Prompt
-
-Two-line prompt with an active vi-mode indicator (insert vs. command).
-Built with `zle-line-init` and `zle-keymap-select` redraw hooks.
-Uses the 256-color palette for consistent theming across terminals.
-
-## Requirements
-
-- Zsh 5.0+
-- Git (for plugin bootstrapping)
-- Optional: [Yazi](https://github.com/sxyazi/yazi) for the file-manager wrapper
-
-## File layout
-
-| File | Purpose |
-|------|---------|
-| `.zshrc` | Entry point: plugins, history, key bindings, utilities |
-| `prompt.zsh` | Prompt builder and zle redraw widgets |
-
-## Installation
+Requires Zsh 5.1+, Git and a [Nerd Font](https://www.nerdfonts.com/); fzf 0.48+ and [Yazi](https://github.com/sxyazi/yazi) are optional.
 
 ```sh
 git clone https://github.com/tonigineer/zsh.git ~/.config/zsh
 ln -s ~/.config/zsh/.zshrc ~/.zshrc
 ```
 
-Start a new shell. The four plugins clone and load on first run.
+The four plugins clone on the first start. Tests: `zsh tests/<topic>.zsh`.
