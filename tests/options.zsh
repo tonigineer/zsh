@@ -13,8 +13,8 @@ source ${0:A:h}/lib/shell.zsh
 check "PATH holds each folder once in a nested shell" \
     '' in_shell 'zsh -i -c "print -rl -- \$path" | sort | uniq -d'
 
-check "suggestions are drawn in the theme's color 7" \
-    fg=7 in_shell 'print -r -- $ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE'
+check "suggestions are drawn in the theme's color 8" \
+    fg=8 in_shell 'print -r -- $ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE'
 
 # Typed rather than run through in_shell, since eval takes # for a comment
 # even without INTERACTIVE_COMMENTS. The redirection comes first, where the
