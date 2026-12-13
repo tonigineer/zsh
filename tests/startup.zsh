@@ -15,19 +15,6 @@ sourced_twice() {
 
 check "each plugin is sourced once" '' sourced_twice
 
-# Starts the shells from a copy of the tree without plugins/$1, and keeps git
-# from fetching it again, as on a first start without network.
-copy_tree_without() {
-    local copy=$tmp/without-$1/zsh p
-    mkdir -p $copy/plugins
-    cp $tree/.zshrc $tree/*.zsh $copy/
-    for p in $tree/plugins/*(/); do
-        [[ ${p:t} == $1 ]] || ln -s ${p:A} $copy/plugins/${p:t}
-    done
-    shell_tree=$copy
-    shell_env=(GIT_ALLOW_PROTOCOL=file GIT_TERMINAL_PROMPT=0)
-}
-
 # What the start-up prints besides git's and load_plugin's own words about
 # the failed clone.
 other_start_output() {
