@@ -1,6 +1,7 @@
-# The checks run locally before a commit, step for step, on a fresh machine
-# whose plugins load_plugin clones at their upstream HEAD, as a new user's first
-# start does.
+# Each step runs the same command as a check made locally before a commit, so
+# a failure here can be reproduced there. The difference is the machine: the
+# plugins are cloned fresh at their upstream HEAD, as on a new user's first
+# start, so a plugin change that breaks the config fails a run as well.
 name: check
 
 on:
