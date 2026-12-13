@@ -67,11 +67,27 @@ jobs:
           echo "$SHFMT_SHA256  shfmt" | sha256sum --check --strict
           sudo install -m 755 shfmt /usr/local/bin/shfmt
 
+      # The runner image leaves folders or files on zsh's fpath that compaudit
+      # calls insecure, and compinit then asks whether to use them, a question
+      # nothing here answers: the shell waits until the job times out. They are
+      # given to root and made writable by their owner only, as compaudit
+      # expects, and its last run fails the step, naming what is left.
+      - name: Secure fpath
+        run: |
+          zsh -fc 'autoload -Uz compaudit; compaudit' | while read -r path; do
+            echo "securing $path"
+            sudo chown root "$path"
+            sudo chmod g-w,o-w "$path"
+          done
+          zsh -fc 'autoload -Uz compaudit; compaudit'
+
       # The tests point GITSTATUS_CACHE_DIR at the gitstatusd in the cache and
       # never download one themselves, so install puts it there first. The
       # clone messages are expected here; Start-up judges the output of a start
-      # with every plugin in place.
+      # with every plugin in place. A start that waits for an answer fails
+      # within the timeout rather than holding the job.
       - name: First start
+        timeout-minutes: 2
         run: |
           d=$(mktemp -d)
           ZDOTDIR=$XDG_CONFIG_HOME/zsh XDG_DATA_HOME=$d script -qec 'zsh -i -c exit' /dev/null
@@ -85,6 +101,7 @@ jobs:
         run: zsh -fc 'shfmt -d .zshrc *.zsh tests/*.zsh(N) tests/lib/*.zsh(N)'
 
       - name: Start-up
+        timeout-minutes: 2
         run: zsh -fc 'd=$(mktemp -d) || exit; out=$(ZDOTDIR=${XDG_CONFIG_HOME:-$HOME/.config}/zsh XDG_DATA_HOME=$d script -qec "zsh -i -c exit" /dev/null 2>&1); rm -rf -- $d; print -rn -- $out; [[ -z $out ]]'
 
       - name: Tests
