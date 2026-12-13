@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
-# The zsh files, as editors that run shellcheck on them see them.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
+# The zsh files, as editors that run ShellCheck on them see them.
 #
 # Usage: zsh tests/shellcheck.zsh [part of a test's name]
 

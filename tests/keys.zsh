@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 # Key bindings, as an interactive shell of this tree has them once its first
 # prompt is up.
 #

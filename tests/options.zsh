@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 # The shell's options and settings outside the plugins and the prompt.
 #
 # Usage: zsh tests/options.zsh [part of a test's name]

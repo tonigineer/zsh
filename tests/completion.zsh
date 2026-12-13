@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 # The completion system, as an interactive shell of this tree has it.
 #
 # Usage: zsh tests/completion.zsh [part of a test's name]

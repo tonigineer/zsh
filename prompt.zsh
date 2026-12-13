@@ -1,4 +1,4 @@
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 # Colors are indices into the terminal's 256-color palette, as listed in
 # https://gist.github.com/JBlond/2fea43a3049b38287e5e9cefc87b2124?permalink_comment_id=3892823#gistcomment-3892823
 # The prompt keeps to 0 to 15, which the terminal's theme sets, so that it

@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 # y(), with a stub yazi that quits in a known folder.
 #
 # Usage: zsh tests/yazi.zsh [part of a test's name]

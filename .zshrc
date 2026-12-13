@@ -1,4 +1,4 @@
-# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
+# shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 
 ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 
