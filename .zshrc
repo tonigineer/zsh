@@ -47,7 +47,11 @@ load_plugin zsh-users/zsh-autosuggestions .
 {
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#444b6a"
     ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-    bindkey '^ ' autosuggest-accept
+    # A binding without -M lands in emacs, the main keymap until zsh-vi-mode
+    # switches to viins at the first prompt. zsh-vi-mode carries such bindings
+    # over to viins only since 3eef8da (2026-12-10), and the clone here may
+    # predate it.
+    bindkey -M viins '^ ' autosuggest-accept
 }
 
 load_plugin jeffreytse/zsh-vi-mode .
