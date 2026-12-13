@@ -1,4 +1,5 @@
 #!/usr/bin/env zsh
+# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
 # Start-up: what .zshrc sources, and what it does without a plugin.
 #
 # Usage: zsh tests/startup.zsh [part of a test's name]

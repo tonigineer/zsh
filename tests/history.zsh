@@ -1,4 +1,5 @@
 #!/usr/bin/env zsh
+# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
 # The history settings.
 #
 # Usage: zsh tests/history.zsh [part of a test's name]

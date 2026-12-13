@@ -1,4 +1,5 @@
 #!/usr/bin/env zsh
+# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
 # update_plugins, on stand-in plugins cloned from scratch repositories. The
 # real plugins/ is never touched.
 #

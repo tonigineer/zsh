@@ -1,3 +1,4 @@
+# shellcheck disable=all # shellcheck checks sh, bash, dash and ksh, not zsh.
 # Helpers for the test files in tests/. A test file sources this file, calls
 # check once per test, and ends with `(( failures == 0 ))`. Its first argument,
 # if any, runs only the tests whose name contains it.
