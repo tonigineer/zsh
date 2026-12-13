@@ -11,7 +11,8 @@ source ${0:A:h}/lib/shell.zsh
 # GIT_ALLOW_PROTOCOL keeps a fetch from going past the stand-ins' file://.
 shell_env=(GIT_ALLOW_PROTOCOL=file GIT_CONFIG_GLOBAL=/dev/null)
 
-# one_commit <folder>: a repository whose one commit holds file, reading one.
+# one_commit <folder>: makes a repository whose one commit holds file, reading
+# one.
 one_commit() {
     mkdir -p $1
     scratch_git -C $1 init -q -b main
@@ -20,9 +21,9 @@ one_commit() {
     scratch_git -C $1 commit -q -m one
 }
 
-# stand_ins <folder>: a repository with one commit for each of alpha and beta
-# in <folder>/remote, cloned as load_plugin clones into <folder>/zsh/plugins,
-# then a second commit in each repository.
+# stand_ins <folder>: makes a repository with one commit for each of alpha and
+# beta in <folder>/remote, clones each as load_plugin clones into
+# <folder>/zsh/plugins, then adds a second commit to each repository.
 stand_ins() {
     local p
     for p in alpha beta; do

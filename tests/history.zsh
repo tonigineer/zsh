@@ -7,8 +7,8 @@ emulate -L zsh
 setopt err_return no_unset
 source ${0:A:h}/lib/shell.zsh
 
-# man zshoptions, HIST_EXPIRE_DUPS_FIRST: without HISTSIZE above SAVEHIST, the
-# option behaves like HIST_IGNORE_ALL_DUPS once the history is full.
+# Without HISTSIZE above SAVEHIST, HIST_EXPIRE_DUPS_FIRST behaves like
+# HIST_IGNORE_ALL_DUPS once the history is full (man zshoptions).
 check "the history has room to expire duplicates first" \
     room in_shell '(( HISTSIZE > SAVEHIST )) && print room || print "HISTSIZE $HISTSIZE, SAVEHIST $SAVEHIST"'
 

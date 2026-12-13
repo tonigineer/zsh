@@ -7,16 +7,15 @@ emulate -L zsh
 setopt err_return no_unset
 source ${0:A:h}/lib/shell.zsh
 
-# The plugin files sourced more than once at start-up, from SOURCE_TRACE,
-# which prints the path of every file sourced.
+# SOURCE_TRACE prints the path of every file sourced.
 sourced_twice() {
     start_output -o sourcetrace | grep -o '/plugins/[^ :]*' | sort | uniq -d
 }
 
 check "each plugin is sourced once" '' sourced_twice
 
-# What the start-up prints besides git's and load_plugin's own words about
-# the failed clone.
+# Prints what the start-up prints besides git's and load_plugin's own words
+# about the failed clone.
 other_start_output() {
     start_output | grep -v -e '^Cloning into ' -e '^fatal: ' -e '^load_plugin: failed to clone '
 }

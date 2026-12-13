@@ -16,9 +16,9 @@ check "suggestions are drawn in the theme's color 7" \
     fg=7 in_shell 'print -r -- $ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE'
 
 # Typed rather than run through in_shell, since eval takes # for a comment
-# without INTERACTIVE_COMMENTS. The redirection comes first, where the comment
-# can't take it along, and catches only the command's output, not the cursor
-# shapes zsh-vi-mode writes to standard output at each prompt.
+# even without INTERACTIVE_COMMENTS. The redirection comes first, where the
+# comment can't take it along, and catches only the command's output, not the
+# cursor shapes zsh-vi-mode writes to standard output at each prompt.
 check "a comment typed at the prompt is ignored" \
     a typed_in_shell '>| $TEST_OUT print a # b' 'exit'
 

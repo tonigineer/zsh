@@ -7,9 +7,10 @@ emulate -L zsh
 setopt err_return no_unset
 source ${0:A:h}/lib/shell.zsh
 
-# gitstatus with upstream's gitstatus.prompt.zsh. The real clone may still hold
-# the color patch an older load_plugin wrote into that file, with which the
-# colors would pass whatever the prompt does. The real clone isn't touched.
+# The copy's gitstatus gets upstream's gitstatus.prompt.zsh, since the real
+# clone may still hold the color patch an older load_plugin wrote into that
+# file, with which the colors would pass whatever the prompt does. The real
+# clone isn't touched.
 copy_tree upstream-gitstatus
 gitstatus=$shell_tree/plugins/gitstatus
 rm $gitstatus
@@ -50,8 +51,7 @@ in_shell_at() {
 check "the git segment uses the theme's colors" '9 11 12 13' \
     in_shell_at $repo 'print -r -- $GITSTATUS_PROMPT | grep -oE "%[0-9]+F" | tr -d %F | sort -nu | paste -sd " "'
 
-# The visible width of the prompt's first line on a line of 60 columns, in
-# which the folder is long enough to be cut.
+# On a line of 60 columns, $deep is long enough to be cut.
 first_line_width='COLUMNS=60; l=$(print -rP -- $PS1 | head -n1 | sed "s/\x1b\[[0-9;]*m//g"); print -r -- ${(m)#l}'
 
 check "the folder is cut only as far as the line needs" 60 \

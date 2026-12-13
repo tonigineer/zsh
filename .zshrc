@@ -34,7 +34,8 @@ function load_plugin() {
     if [[ "$autoload" == "." ]]; then
         local file
         # The first file found is the plugin's entry point. A plugin with both
-        # sources its .zsh from its .plugin.zsh, so sourcing both loads it twice.
+        # sources its .zsh from its .plugin.zsh, so sourcing both would load it
+        # twice.
         for file in "$plugin.plugin.zsh" "$plugin.zsh"; do
             [[ -f "$dir/$file" ]] && { source "$dir/$file"; break }
         done
@@ -75,8 +76,7 @@ function update_plugins() {
 # ── Completion ────────────────────────────────────────────────────────────────
 
 # Before the plugins, since zsh-syntax-highlighting must be sourced after
-# compinit (its README.md), and zsh-autosuggestions' completion strategy finds
-# nothing without it.
+# compinit on Zsh 5.2 and older (its README.md).
 () {
     local cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
     [[ -d "$cache" ]] || mkdir -p "$cache"
@@ -113,11 +113,16 @@ load_plugin jeffreytse/zsh-vi-mode . &&
     ZVM_VI_INSERT_ESCAPE_BINDKEY='jk'
 }
 
+# gitstatus.prompt.zsh sources gitstatus.plugin.zsh itself, so a "." here would
+# source it twice.
 load_plugin romkatv/gitstatus &&
 {
     source "$ZDOTDIR/plugins/gitstatus/gitstatus.prompt.zsh"
 }
 
+# This stays the last plugin sourced, as its INSTALL.md requires: its hook must
+# run after every other hook that changes the command line, and hooks run in the
+# order they were added (its README.md).
 load_plugin zsh-users/zsh-syntax-highlighting . &&
 {
     ZSH_HIGHLIGHT_STYLES[path]=none
