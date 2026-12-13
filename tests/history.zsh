@@ -13,4 +13,4 @@ source ${0:A:h}/lib/shell.zsh
 check "the history has room to expire duplicates first" \
     room in_shell '(( HISTSIZE > SAVEHIST )) && print room || print "HISTSIZE $HISTSIZE, SAVEHIST $SAVEHIST"'
 
-(( failures == 0 ))
+((failures == 0))

@@ -32,4 +32,4 @@ done
 shell_tree=$tree
 shell_env=()
 
-(( failures == 0 ))
+((failures == 0))

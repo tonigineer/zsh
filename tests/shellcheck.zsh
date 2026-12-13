@@ -19,11 +19,11 @@ reported() {
     done
 }
 
-if (( $+commands[shellcheck] )); then
+if (($+commands[shellcheck])); then
     check "shellcheck reports nothing on any zsh file" '' reported
 else
     skip "shellcheck reports nothing on any zsh file" \
         "shellcheck isn't installed"
 fi
 
-(( failures == 0 ))
+((failures == 0))

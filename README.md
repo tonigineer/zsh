@@ -17,4 +17,4 @@ git clone https://github.com/tonigineer/zsh.git ~/.config/zsh
 ln -s ~/.config/zsh/.zshrc ~/.zshrc
 ```
 
-The four plugins clone on the first start. Tests: `zsh tests/<topic>.zsh`.
+The four plugins clone on the first start. Tests: `zsh tests/<topic>.zsh`; [CI](.github/workflows/check.yml) runs them and shfmt on every pull request.

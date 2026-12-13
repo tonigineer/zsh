@@ -38,4 +38,4 @@ check "y succeeds when yazi names no folder" \
 check "y fails when the folder yazi quit in is gone" \
     1 in_shell_with_stub 'QUIT_IN=$QUIT_IN/gone; y 2>/dev/null; print -r -- $?'
 
-(( failures == 0 ))
+((failures == 0))

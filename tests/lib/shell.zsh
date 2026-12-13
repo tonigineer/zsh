@@ -1,6 +1,6 @@
 # shellcheck disable=all # ShellCheck checks sh, bash, dash and ksh, not Zsh.
 # Helpers for the test files in tests/. A test file sources this file, calls
-# check once per test, and ends with `(( failures == 0 ))`. Its first argument,
+# check once per test, and ends with `((failures == 0))`. Its first argument,
 # if any, runs only the tests whose name contains it.
 #
 # Every shell runs in script(1), whose terminal it needs: without one, zsh
@@ -62,13 +62,13 @@ typed_in_shell() {
     local out=$tmp/out code=0
     : >| $out
     print -rl -- "$@" |
-        shell_run TEST_OUT=$out script -qc 'zsh -i' /dev/null >/dev/null ||
+        shell_run TEST_OUT=$out script -qc 'zsh -i' /dev/null > /dev/null ||
         code=$?
-    if (( code )); then
+    if ((code)); then
         print -r -- "nothing: the shell failed or hung (status $code)"
         return $code
     fi
-    print -rn -- "$(<$out)"
+    print -rn -- "$(< $out)"
 }
 
 # Runs $1 in an interactive shell, after its first prompt, and prints what it
@@ -125,7 +125,7 @@ check() {
         print -r -- "FAIL  $name"
         print -r -- "      want: $want"
         print -r -- "      got:  $got"
-        (( ++failures ))
+        ((++failures))
     fi
 }
 

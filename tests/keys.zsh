@@ -33,7 +33,7 @@ fzf_tests=(
     "alt-c changes into a folder with fzf"
     "fzf's colors without a bar come before the user's options, once in a nested shell"
 )
-if (( $+commands[fzf] )); then
+if (($+commands[fzf])); then
     check $fzf_tests[1] '"^R" fzf-history-widget' in_shell "bindkey -M viins '^R'"
     check $fzf_tests[2] '"^T" fzf-file-widget' in_shell "bindkey -M viins '^T'"
     check $fzf_tests[3] '"^[c" fzf-cd-widget' in_shell "bindkey -M viins '\ec'"
@@ -50,4 +50,4 @@ else
     done
 fi
 
-(( failures == 0 ))
+((failures == 0))
