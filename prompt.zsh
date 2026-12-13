@@ -53,7 +53,7 @@ build_prompt
 function zle-line-init zle-keymap-select {
     case $KEYMAP in
         vicmd) _p_vimode=$_p_vi_cmd ;;
-        *)     _p_vimode=$_p_vi_ins  ;;
+        *) _p_vimode=$_p_vi_ins ;;
     esac
     build_prompt
     zle reset-prompt

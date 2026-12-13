@@ -39,7 +39,7 @@ scratch_git -C $repo commit -q -am other
 scratch_git -C $repo checkout -q main
 print main >| $repo/conflicted
 scratch_git -C $repo commit -q -am main
-scratch_git -C $repo merge -q other >/dev/null || true
+scratch_git -C $repo merge -q other > /dev/null || true
 print two >| $repo/modified
 print new >| $repo/untracked
 
@@ -64,4 +64,4 @@ copy_tree_without gitstatus
 check "without gitstatus the folder is cut only as far as the line needs" 60 \
     in_shell_at $deep $first_line_width
 
-(( failures == 0 ))
+((failures == 0))

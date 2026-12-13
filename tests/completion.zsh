@@ -32,4 +32,4 @@ check "matching ignores case" \
 check "the completion menu is selectable" \
     select in_shell 'zstyle -s ":completion:*" menu v; print -r -- $v'
 
-(( failures == 0 ))
+((failures == 0))

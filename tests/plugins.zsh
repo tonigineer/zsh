@@ -84,4 +84,4 @@ check "update_plugins leaves the config's own repository alone" \
 mine" \
     update_in $c '>/dev/null 2>| $STAND_INS:h/err; grep "^update_plugins:" $STAND_INS:h/err; print -r -- "$(<$STAND_INS/file)"'
 
-(( failures == 0 ))
+((failures == 0))

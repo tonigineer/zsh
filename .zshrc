@@ -27,7 +27,7 @@ function load_plugin() {
     if [[ ! -d "$dir" ]]; then
         git clone --depth=1 "https://github.com/$repo.git" "$dir"
 
-        if (( $? != 0 )); then
+        if (($? != 0)); then
             echo "load_plugin: failed to clone $repo" >&2
             return 1
         fi
@@ -39,7 +39,10 @@ function load_plugin() {
         # sources its .zsh from its .plugin.zsh, so sourcing both would load it
         # twice.
         for file in "$plugin.plugin.zsh" "$plugin.zsh"; do
-            [[ -f "$dir/$file" ]] && { source "$dir/$file"; break }
+            [[ -f "$dir/$file" ]] && {
+                source "$dir/$file"
+                break
+            }
         done
     fi
 }
@@ -100,40 +103,41 @@ function update_plugins() {
 # ── Plugins ───────────────────────────────────────────────────────────────────
 
 load_plugin zsh-users/zsh-autosuggestions . &&
-{
-    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=7"
-    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-    # A binding without -M lands in the main keymap, which is emacs unless
-    # $EDITOR or $VISUAL names vi, until zsh-vi-mode makes viins the main
-    # keymap at the first prompt. zsh-vi-mode copies such bindings into viins
-    # only since 3eef8da (2026-12-10), and the clone here may predate it.
-    bindkey -M viins '^ ' autosuggest-accept
-}
+    {
+        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=7"
+        ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+        # A binding without -M lands in the main keymap, which is emacs unless
+        # $EDITOR or $VISUAL names vi, until zsh-vi-mode makes viins the main
+        # keymap at the first prompt. zsh-vi-mode copies such bindings into
+        # viins only since 3eef8da (2026-12-10), and the clone here may
+        # predate it.
+        bindkey -M viins '^ ' autosuggest-accept
+    }
 
 load_plugin jeffreytse/zsh-vi-mode . &&
-{
-    ZVM_VI_INSERT_ESCAPE_BINDKEY='jk'
-}
+    {
+        ZVM_VI_INSERT_ESCAPE_BINDKEY='jk'
+    }
 
 # gitstatus.prompt.zsh sources gitstatus.plugin.zsh itself, so a "." here would
 # source it twice.
 load_plugin romkatv/gitstatus &&
-{
-    source "$ZDOTDIR/plugins/gitstatus/gitstatus.prompt.zsh"
-}
+    {
+        source "$ZDOTDIR/plugins/gitstatus/gitstatus.prompt.zsh"
+    }
 
 # This stays the last plugin sourced, as its INSTALL.md requires: its hook must
 # run after every other hook that changes the command line, and hooks run in the
 # order they were added (its README.md).
 load_plugin zsh-users/zsh-syntax-highlighting . &&
-{
-    ZSH_HIGHLIGHT_STYLES[path]=none
-    ZSH_HIGHLIGHT_STYLES[path_prefix]=none
-}
+    {
+        ZSH_HIGHLIGHT_STYLES[path]=none
+        ZSH_HIGHLIGHT_STYLES[path_prefix]=none
+    }
 
 # ── fzf integration ───────────────────────────────────────────────────────────
 
-if (( $+commands[fzf] )); then
+if (($+commands[fzf])); then
     # fzf's 16-color scheme draws the current line in color 15 on a color-8
     # bar, unreadable in a light theme, so bg+:-1 leaves the bar out. It goes
     # first, so that the user's own options override it, and only once, since
@@ -144,7 +148,7 @@ if (( $+commands[fzf] )); then
     # zsh-vi-mode builds its keymaps at the first prompt and replaces the keys
     # bound before it, so fzf's wait for it (zsh-vi-mode's README.md, "Execute
     # Extra Commands").
-    if (( $+functions[zvm_init] )); then
+    if (($+functions[zvm_init])); then
         zvm_after_init_commands+=('source <(fzf --zsh)')
     else
         source <(fzf --zsh)
@@ -174,7 +178,7 @@ function y() {
 
 # compdef prints an error at every start for a command without a completion,
 # as yazi is when it isn't installed.
-(( $+_comps[yazi] )) && compdef y=yazi
+(($+_comps[yazi])) && compdef y=yazi
 
 # ── Options ───────────────────────────────────────────────────────────────────
 

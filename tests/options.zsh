@@ -23,4 +23,4 @@ check "suggestions are drawn in the theme's color 7" \
 check "a comment typed at the prompt is ignored" \
     a typed_in_shell '>| $TEST_OUT print a # b' 'exit'
 
-(( failures == 0 ))
+((failures == 0))

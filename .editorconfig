@@ -1,0 +1,24 @@
+# shfmt reads its rules from here only when it is given no parser or printer
+# flags (shfmt.1), so neither the workflow nor a local run passes any.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# shell_variant and switch_case_indent are the keys of shfmt 3.14.1, which the
+# workflow pins. 3.15 names them language_dialect and case_indent, and still
+# reads these.
+#
+# Of the printer options binary_next_line, switch_case_indent, space_redirects
+# and function_next_line, these two keep closest to the files' own style. Of
+# the others, keep_padding is deprecated and simplify rewrites code rather than
+# its layout.
+[{.zshrc,*.zsh}]
+indent_style = space
+indent_size = 4
+shell_variant = zsh
+switch_case_indent = true
+space_redirects = true
