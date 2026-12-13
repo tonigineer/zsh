@@ -1,0 +1,90 @@
+# The checks run locally before a commit, step for step, on a fresh machine
+# whose plugins load_plugin clones at their upstream HEAD, as a new user's first
+# start does.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # ubuntu-latest moves to 26.04 (actions/runner-images#14748); a pinned
+    # image changes a run only when this repo or a plugin does.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # .zshrc builds every path from $XDG_CONFIG_HOME/zsh, and the tests
+      # refuse a tree that isn't in a folder named zsh, hence the checkout's
+      # path.
+      XDG_CONFIG_HOME: ${{ github.workspace }}
+      # Only in a UTF-8 locale does zsh count the prompt's glyphs, such as ⌜
+      # and …, as one column each; in the C locale it counts bytes, and the
+      # folder's cut misses the line's width. C.UTF-8 comes with Ubuntu's
+      # libc-bin, even in the bare ubuntu:24.04 image, so the job doesn't
+      # depend on the locales the runner image generates.
+      LANG: C.UTF-8
+    defaults:
+      run:
+        working-directory: zsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: zsh
+          # Nothing pushes, so the token stays out of .git/config, where the
+          # plugins' code, run by the tests, could read it.
+          persist-credentials: false
+
+      # noble's fzf, 0.44.1, predates the `fzf --zsh` that .zshrc sources
+      # (0.48.0), and its shfmt, 3.8.0, predates Zsh support (3.13.0). shfmt is
+      # pinned to the version Arch ships, so that formatting locally gives what
+      # this job checks.
+      - name: Install
+        env:
+          FZF_VERSION: 0.75.0
+          FZF_SHA256: 0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c
+          SHFMT_VERSION: 3.14.1
+          SHFMT_SHA256: 76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends zsh
+
+          cd "$RUNNER_TEMP"
+          curl -fsSLo fzf.tar.gz "https://github.com/junegunn/fzf/releases/download/v$FZF_VERSION/fzf-$FZF_VERSION-linux_amd64.tar.gz"
+          echo "$FZF_SHA256  fzf.tar.gz" | sha256sum --check --strict
+          sudo tar -xzf fzf.tar.gz -C /usr/local/bin fzf
+
+          curl -fsSLo shfmt "https://github.com/mvdan/sh/releases/download/v$SHFMT_VERSION/shfmt_v${SHFMT_VERSION}_linux_amd64"
+          echo "$SHFMT_SHA256  shfmt" | sha256sum --check --strict
+          sudo install -m 755 shfmt /usr/local/bin/shfmt
+
+      # The tests point GITSTATUS_CACHE_DIR at the gitstatusd in the cache and
+      # never download one themselves, so install puts it there first. The
+      # clone messages are expected here; Start-up judges the output of a start
+      # with every plugin in place.
+      - name: First start
+        run: |
+          d=$(mktemp -d)
+          ZDOTDIR=$XDG_CONFIG_HOME/zsh XDG_DATA_HOME=$d script -qec 'zsh -i -c exit' /dev/null
+          rm -rf -- "$d"
+          plugins/gitstatus/install
+
+      - name: Lint
+        run: zsh -fc 'for f in .zshrc *.zsh tests/*.zsh(N) tests/lib/*.zsh(N); do zsh -n $f || exit; done'
+
+      - name: Format
+        run: zsh -fc 'shfmt -d .zshrc *.zsh tests/*.zsh(N) tests/lib/*.zsh(N)'
+
+      - name: Start-up
+        run: zsh -fc 'd=$(mktemp -d) || exit; out=$(ZDOTDIR=${XDG_CONFIG_HOME:-$HOME/.config}/zsh XDG_DATA_HOME=$d script -qec "zsh -i -c exit" /dev/null 2>&1); rm -rf -- $d; print -rn -- $out; [[ -z $out ]]'
+
+      - name: Tests
+        run: zsh -fc 'r=0; for f in tests/*.zsh; do zsh $f || r=1; done; exit $r'
