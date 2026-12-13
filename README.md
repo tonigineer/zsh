@@ -32,7 +32,7 @@ Uses the terminal's colors 0 to 15, so it follows the terminal's color scheme.
 |------|---------|
 | `.zshrc` | Entry point: plugins, history, key bindings, utilities |
 | `prompt.zsh` | Prompt builder and zle redraw widgets |
-| `tests/keys.zsh` | Tests of the key bindings: `zsh tests/keys.zsh` |
+| `tests/` | Tests, a file per topic, on the helpers in `tests/lib/shell.zsh`: `zsh tests/<topic>.zsh` |
 | `plugins/` | Plugin clones, made on first run and ignored by git |
 
 ## Installation

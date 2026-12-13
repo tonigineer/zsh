@@ -10,6 +10,8 @@ ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 
 # ── Utilities ─────────────────────────────────────────────────────────────────
 
+# Its status is 1 when the plugin is missing and can't be cloned, or has no
+# file to source, so that the settings block after it can be skipped.
 function load_plugin() {
     local repo="$1" autoload="$2"
     local plugin="${repo##*/}"
@@ -35,15 +37,17 @@ function load_plugin() {
 
     if [[ "$autoload" == "." ]]; then
         local file
+        # The first file found is the plugin's entry point. A plugin with both
+        # sources its .zsh from its .plugin.zsh, so sourcing both loads it twice.
         for file in "$plugin.plugin.zsh" "$plugin.zsh"; do
-            [[ -f "$dir/$file" ]] && source "$dir/$file"
+            [[ -f "$dir/$file" ]] && { source "$dir/$file"; break }
         done
     fi
 }
 
 # ── Plugins ───────────────────────────────────────────────────────────────────
 
-load_plugin zsh-users/zsh-autosuggestions .
+load_plugin zsh-users/zsh-autosuggestions . &&
 {
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#444b6a"
     ZSH_AUTOSUGGEST_STRATEGY=(history completion)
@@ -54,19 +58,18 @@ load_plugin zsh-users/zsh-autosuggestions .
     bindkey -M viins '^ ' autosuggest-accept
 }
 
-load_plugin jeffreytse/zsh-vi-mode .
+load_plugin jeffreytse/zsh-vi-mode . &&
 {
     ZVM_VI_INSERT_ESCAPE_BINDKEY='jk'
 }
 
-load_plugin romkatv/gitstatus
+load_plugin romkatv/gitstatus &&
 {
     source "$ZDOTDIR/plugins/gitstatus/gitstatus.prompt.zsh"
 }
 
-load_plugin zsh-users/zsh-syntax-highlighting .
+load_plugin zsh-users/zsh-syntax-highlighting . &&
 {
-    source "$ZDOTDIR/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
     ZSH_HIGHLIGHT_STYLES[path]=none
     ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 }
@@ -76,10 +79,14 @@ load_plugin zsh-users/zsh-syntax-highlighting .
 function y() {
     local tmp cwd
     tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-    trap 'rm -f -- "$tmp"' EXIT INT TERM
 
+    # The file goes right after it is read, not in a trap: a function's EXIT
+    # trap runs once its locals are gone, so its $tmp would be the caller's,
+    # and INT and TERM traps would stay in the shell. Ctrl+C reaches yazi
+    # alone, which runs in a process group of its own.
     yazi "$@" --cwd-file="$tmp"
     cwd="$(< "$tmp")"
+    rm -f -- "$tmp"
 
     [[ -n "$cwd" && "$cwd" != "$PWD" ]] && builtin cd -- "$cwd"
 }
@@ -89,7 +96,10 @@ function y() {
 HISTFILE="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/history"
 [[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
 
-HISTSIZE=10000
+# HISTSIZE above SAVEHIST leaves room for HIST_EXPIRE_DUPS_FIRST, which
+# otherwise acts like HIST_IGNORE_ALL_DUPS once the history is full
+# (man zshoptions).
+HISTSIZE=12000
 SAVEHIST=10000
 
 setopt SHARE_HISTORY
